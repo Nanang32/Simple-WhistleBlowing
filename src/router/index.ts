@@ -13,6 +13,12 @@ const routes: RouteRecordRaw[] = [
     name: 'Home',
     component: HomePage,
   },
+  {
+  path: '/tambah-pengaduan',
+  component: () => import(
+    '@/views/TambahPengaduanPage.vue'
+  )
+}
 ];
 
 const router = createRouter({
