@@ -100,7 +100,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
-
+import { Capacitor } from '@capacitor/core';
 import {
   IonPage,
   IonHeader,
@@ -131,9 +131,14 @@ const form = reactive({
   isi: ''
 });
 
+// const API_URL =
+//   import.meta.env.VITE_API_URL ||
+//   'http://localhost:3000/api/pengaduan';
+
 const API_URL =
-  import.meta.env.VITE_API_URL ||
-  'http://localhost:3000/api/pengaduan';
+  Capacitor.getPlatform() === 'android'
+    ? 'http://10.0.2.2:3000/api/pengaduan'
+    : 'http://localhost:3000/api/pengaduan';
 
 async function kirimPengaduan() {
   error.value = '';
