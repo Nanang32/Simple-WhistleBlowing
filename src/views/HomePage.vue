@@ -143,7 +143,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { Capacitor } from '@capacitor/core';
 import {
   IonPage,
   IonHeader,
@@ -195,11 +194,9 @@ const error = ref('');
 const detailTerbuka = ref<number | null>(null);
 const filterStatus = ref<Filter>('Semua');
 const filterOptions: Filter[] = ['Semua', 'Menunggu', 'Diproses', 'Selesai'];
-// const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/pengaduan';
+// REST API online (Vercel + MySQL Filess.io), untuk browser dan Android.
 const API_URL =
-  Capacitor.getPlatform() === 'android'
-    ? 'http://10.0.2.2:3000/api/pengaduan'
-    : 'http://localhost:3000/api/pengaduan';
+  'https://be-whistleblowing.vercel.app/api/pengaduan';
 
 function kunciStatus(status: string): string {
   return (status || '').trim().toLowerCase();
