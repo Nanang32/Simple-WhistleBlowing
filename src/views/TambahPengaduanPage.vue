@@ -136,9 +136,7 @@ const form = reactive({
 //   'http://localhost:3000/api/pengaduan';
 
 const API_URL =
-  Capacitor.getPlatform() === 'android'
-    ? 'http://10.0.2.2:3000/api/pengaduan'
-    : 'http://localhost:3000/api/pengaduan';
+  'https://be-whistleblowing.vercel.app/api/pengaduan';
 
 async function kirimPengaduan() {
   error.value = '';
